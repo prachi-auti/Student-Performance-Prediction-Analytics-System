@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Prediction System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar ul li {
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* MAIN CARD */
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card h3 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* FORM */
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 6px #667eea55;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.4);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            background: rgba(0,0,0,0.15);
+            color: white;
+            font-size: 13px;
+        }
+
+        footer span {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>🎓 EduPredict</h2>
+        <ul>
+            <li>Home</li>
+            <li>Prediction</li>
+            <li>Analytics</li>
+            <li>About</li>
+        </ul>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Student Performance Prediction</h1>
+        <p>AI-Powered System using Machine Learning & Power BI Analytics</p>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="container">
+        <div class="card">
+            <h3>Enter Student Details</h3>
+            <p>Predict academic performance using ML model</p>
+
+            <form action="/predict" method="post">
+
+                <div class="input-group">
+                    <label>📊 Attendance Percentage</label>
+                    <input type="number" name="attendance" placeholder="e.g. 85" required>
+                </div>
+
+                <div class="input-group">
+                    <label>⏱ Study Hours per Day</label>
+                    <input type="number" name="study_hours" placeholder="e.g. 4" required>
+                </div>
+
+                <div class="input-group">
+                    <label>📝 Internal Marks (out of 100)</label>
+                    <input type="number" name="internal_marks" placeholder="e.g. 72" required>
+                </div>
+
+                <button type="submit">🚀 Predict Performance</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <span>
+            Final Year Project • Machine Learning • Flask • Power BI  
+            <br>
+            © 2025 Student Performance Prediction System
+        </span>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar ul li {
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* RESULT SECTION */
+        .result-container {
+            display: flex;
+            justify-content: center;
+            padding: 70px 20px;
+        }
+
+        .result-card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: popIn 0.9s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* PASS / FAIL STYLES */
+        .PASS {
+            border-top: 8px solid #2ecc71;
+        }
+
+        .FAIL {
+            border-top: 8px solid #e74c3c;
+        }
+
+        .result-card h1 {
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+        .PASS h1 {
+            color: #2ecc71;
+        }
+
+        .FAIL h1 {
+            color: #e74c3c;
+        }
+
+        .performance-text {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .message {
+            font-size: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .PASS .message {
+            background: #eafaf1;
+            color: #2ecc71;
+        }
+
+        .FAIL .message {
+            background: #fdecea;
+            color: #e74c3c;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.4);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            background: rgba(0,0,0,0.15);
+            color: white;
+            font-size: 13px;
+        }
+
+        footer span {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>🎓 EduPredict</h2>
+        <ul>
+            <li>Home</li>
+            <li>Prediction</li>
+            <li>Analytics</li>
+            <li>About</li>
+        </ul>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="result-container">
+        <div class="result-card {{ prediction }}">
+
+            <h1>
+                {% if prediction == "PASS" %}
+                    🎉 PASS
+                {% else %}
+                    ❌ FAIL
+                {% endif %}
+            </h1>
+
+            <p class="performance-text">
+                Performance Status: <strong>{{ category }}</strong>
+            </p>
+
+            <div class="message">
+                {% if prediction == "PASS" %}
+                    Excellent work! Keep maintaining your attendance and study routine.
+                {% else %}
+                    Don't worry! With better study habits and attendance, improvement is possible.
+                {% endif %}
+            </div>
+
+            <a href="/" class="btn">🔄 Predict Another Student</a>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <span>
+            Final Year Project • Machine Learning • Flask • Power BI  
+            <br>
+            © 2025 Student Performance Prediction System
+        </span>
+    </footer>
+
+</body>
+</html>
